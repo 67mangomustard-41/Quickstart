@@ -25,7 +25,7 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
-@Autonomous(name = "P2", group = "Autonomous")
+@Autonomous(name = "P2x", group = "Autonomous")
 public class p2 extends LinearOpMode {
 
     public final int LAUNCHER_TARGET_VELOCITY =1350;
