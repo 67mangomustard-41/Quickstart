@@ -25,15 +25,15 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
-@Autonomous(name = "AutoPath", group = "Autonomous")
+@Autonomous(name = "P2", group = "Autonomous")
 public class p2 extends LinearOpMode {
 
-    public final int LAUNCHER_TARGET_VELOCITY =1250;
-    public final int LAUNCHER_MIN_VELOCITY = 1200;
+    public final int LAUNCHER_TARGET_VELOCITY =1350;
+    public final int LAUNCHER_MIN_VELOCITY = 1300;
     private DcMotor intake = null;
     private CRServo leftIntakeServo = null;
     private CRServo rightIntakeServo = null;
-    private DcMotor windmill = null;
+    private CRServo windmillServo = null;
     private DcMotorEx launcher = null;
     private ElapsedTime shootTimer = new ElapsedTime();
     private ElapsedTime collectTimer = new ElapsedTime();
@@ -50,11 +50,11 @@ public class p2 extends LinearOpMode {
             .setStart(() -> {
                 launcher.setVelocity(0);
                 shootTimer.reset();
-                windmill.setPower(0);
+                windmillServo.setPower(0);
             })
             .setExecute(() -> {
                 if(launcher.getVelocity()>0){
-                    windmill.setPower(0);//set windmill power
+                    windmillServo.setPower(0);//set windmill power
                 }
             })
             .setDone(() -> {
@@ -62,18 +62,18 @@ public class p2 extends LinearOpMode {
             })
             .setEnd(endCondition -> {
                 launcher.setVelocity(0.0);
-                windmill.setPower(0);
+                windmillServo.setPower(0);
                 //stop windmill
             });
     Command shoot = Command.build()
             .setStart(() -> {
                 launcher.setVelocity(LAUNCHER_TARGET_VELOCITY);
                 shootTimer.reset();
-                windmill.setPower(0);
+                windmillServo.setPower(0);
             })
             .setExecute(() -> {
                 if(launcher.getVelocity()>LAUNCHER_MIN_VELOCITY){
-                    windmill.setPower(-1);//set windmill power
+                    windmillServo.setPower(2);//set windmill power
                 }
             })
             .setDone(() -> {
@@ -81,7 +81,7 @@ public class p2 extends LinearOpMode {
             })
             .setEnd(endCondition -> {
                 launcher.setVelocity(0.0);
-                windmill.setPower(0);
+                windmillServo.setPower(0);
                 //stop windmill
             });
 
@@ -104,7 +104,6 @@ public class p2 extends LinearOpMode {
     // Autonomous routine
     public Command autoRoutine() {
         return sequential(
-                sleep,
                 shoot,
                 follow(follower, path1())
         );
@@ -112,20 +111,20 @@ public class p2 extends LinearOpMode {
 
     @Override
     public void runOpMode() {
-        launcher = hardwareMap.get(DcMotorEx.class, "launcher");
         intake = hardwareMap.get(DcMotor.class, "intake");
-        windmill = hardwareMap.get(DcMotor.class, "windmill");
-        leftIntakeServo = hardwareMap.get(CRServo.class, "leftIntakeServo");
-        rightIntakeServo = hardwareMap.get(CRServo.class, "rightIntakeServo");
+        launcher = hardwareMap.get(DcMotorEx.class, "launcher");
+        windmillServo = hardwareMap.get(CRServo.class, "windmillServo");
+        leftIntakeServo = hardwareMap.get(CRServo.class, "left_intake_servo");
+        rightIntakeServo = hardwareMap.get(CRServo.class, "right_intake_servo");
 
         intake.setZeroPowerBehavior(BRAKE);
         launcher.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         launcher.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, new PIDFCoefficients(40, 0, 0, 12.5));
         leftIntakeServo.setPower(0);
         rightIntakeServo.setPower(0);
-        windmill.setPower(0);
+        windmillServo.setPower(0);
         rightIntakeServo.setDirection(CRServo.Direction.REVERSE);
-        windmill.setDirection(CRServo.Direction.REVERSE);
+        windmillServo.setDirection(CRServo.Direction.REVERSE);
         Scheduler.reset();
         follower = Constants.create(hardwareMap);
         follower.setPose(start);
