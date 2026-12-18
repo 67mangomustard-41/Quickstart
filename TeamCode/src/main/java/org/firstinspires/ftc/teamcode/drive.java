@@ -73,8 +73,8 @@ public class drive extends OpMode {
      * in the launch() function to only run the windmill servo when the motor is spinning fast
      * enough to make a successful throw.
      */
-    public final int LAUNCHER_TARGET_VELOCITY = 1350; //2678 RPM
-    public final int LAUNCHER_MIN_VELOCITY = 1300; //2571 RPM
+    public final int LAUNCHER_TARGET_VELOCITY = 1250; //2678 RPM
+    public final int LAUNCHER_MIN_VELOCITY = 1200; //2571 RPM
 
 
     /*
@@ -264,7 +264,19 @@ public class drive extends OpMode {
         leftBackDrive.setPower(leftBackPower);
         rightBackDrive.setPower(rightBackPower);
     }
-
+void fire() {
+    if (gamepad1.left_bumper) {
+        launcher.setVelocity(LAUNCHER_TARGET_VELOCITY+100);
+    } else {
+        launcher.setVelocity(0);
+    }
+    if (gamepad1.left_bumper && launcher.getVelocity() > LAUNCHER_MIN_VELOCITY) {
+        windmillServo.setPower(1);
+        intakePower += 0.5;
+    } else {
+        windmillServo.setPower(0);
+    }
+}
     void launch() {
         /*
          * Calling gamepad1.right_bumper returns a boolean which will be true if the bumper is
@@ -295,3 +307,13 @@ public class drive extends OpMode {
         }
     }
 }
+
+
+    /*
+     * Calling gamepad1.right_bumper returns a boolean which will be true if the bumper is
+     * held down, and false if it is not. Notably, this will continue to be true for every
+     * cycle of our code that the driver holds down that bumper.
+     * The first step of our launch() function is checking to see if the user is currently
+     * holding down the right gamepad. If they are, then we want to start spinning up the launcher.
+     * Otherwise, we start spinning the launcher down.
+     */

@@ -29,7 +29,7 @@ import org.firstinspires.ftc.teamcode.pedro.Constants;
 public class p1doubleshoot extends LinearOpMode {
 
     public final int LAUNCHER_TARGET_VELOCITY =1350;
-    public final int LAUNCHER_MIN_VELOCITY = 1300;
+    public final int LAUNCHER_MIN_VELOCITY = 1325;
     private DcMotor intake = null;
     private CRServo leftIntakeServo = null;
     private CRServo rightIntakeServo = null;
@@ -43,16 +43,17 @@ public class p1doubleshoot extends LinearOpMode {
 
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
-    private final Pose start = poseFactory.of(56.1974, 6.0265, 270);
-    private final Pose point1 = poseFactory.of(6.4396, 7.8992, 270);
+    private final Pose start = poseFactory.of(58.3682, 7.0133, 270);
+    private final Pose point1 = poseFactory.of(8.2158, 9.6753, 270);
     private final Pose point1Control1 = poseFactory.of(48.0416, 40.7429, 0);
-    private final Pose path2Start = poseFactory.of(6.4396, 7.8992, 270);
-    private final Pose path2 = poseFactory.of(59.5997, 131.7148, 90);
+    private final Pose path2Start = poseFactory.of(8.2158, 9.6753, 270);
+    private final Pose path2 = poseFactory.of(59.0077, 128.7545, 90);
     private final Pose path2Control1 = poseFactory.of(42.2645, 28.0033, 0);
     private final Pose path2Control2 = poseFactory.of(17.5294, 114.0476, 0);
-    private final Pose point3Start = poseFactory.of(59.5997, 131.7148, 0);
-    private final Pose point3 = poseFactory.of(12.4448, 89.16, 90);
-    private final Pose point3Control1 = poseFactory.of(43.9264, 98.0979, 0);
+    private final Pose point3Start = poseFactory.of(59.0077, 128.7545, 0);
+    private final Pose point3 = poseFactory.of(10.3927, 91.9282, 90);
+    private final Pose point3Control1 = poseFactory.of(46.4495, 104.8272, 0);
+
     Command sleep = Command.build()
             .setStart(() -> {
                 launcher.setVelocity(0);
@@ -101,7 +102,7 @@ public class p1doubleshoot extends LinearOpMode {
 
             })
             .setDone(() -> {
-                return collectTimer.seconds() > 7.0;
+                return collectTimer.seconds() > 5.0;
             })
             .setEnd(endCondition -> {
                 intake.setPower(0);
