@@ -25,8 +25,8 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
-@Autonomous(name = "P2x", group = "Autonomous")
-public class p2 extends LinearOpMode {
+@Autonomous(name = "p1doubleshoot", group = "Autonomous")
+public class p1doubleshoot extends LinearOpMode {
 
     public final int LAUNCHER_TARGET_VELOCITY =1350;
     public final int LAUNCHER_MIN_VELOCITY = 1300;
@@ -38,14 +38,21 @@ public class p2 extends LinearOpMode {
     private ElapsedTime shootTimer = new ElapsedTime();
     private ElapsedTime collectTimer = new ElapsedTime();
 
+
     private Follower follower;
 
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
-    private final Pose start = poseFactory.of(56, 8, 270);
-    private final Pose path1 = poseFactory.of(17.7141, 91.0607, 270);
-    private final Pose path1Control1 = poseFactory.of(15.6223, 31.5556, 0);
-
+    private final Pose start = poseFactory.of(56.1974, 6.0265, 270);
+    private final Pose point1 = poseFactory.of(6.4396, 7.8992, 270);
+    private final Pose point1Control1 = poseFactory.of(48.0416, 40.7429, 0);
+    private final Pose path2Start = poseFactory.of(6.4396, 7.8992, 270);
+    private final Pose path2 = poseFactory.of(59.5997, 131.7148, 90);
+    private final Pose path2Control1 = poseFactory.of(42.2645, 28.0033, 0);
+    private final Pose path2Control2 = poseFactory.of(17.5294, 114.0476, 0);
+    private final Pose point3Start = poseFactory.of(59.5997, 131.7148, 0);
+    private final Pose point3 = poseFactory.of(12.4448, 89.16, 90);
+    private final Pose point3Control1 = poseFactory.of(43.9264, 98.0979, 0);
     Command sleep = Command.build()
             .setStart(() -> {
                 launcher.setVelocity(0);
@@ -105,7 +112,11 @@ public class p2 extends LinearOpMode {
     public Command autoRoutine() {
         return sequential(
                 shoot,
-                follow(follower, path1())
+                follow(follower, path1()),
+                collect,
+                follow(follower, path2()),
+                shoot,
+                follow(follower, path3())
         );
     }
 
@@ -151,6 +162,15 @@ public class p2 extends LinearOpMode {
     }
 
     public Path path1() {
-        return Paths.curve(start, path1Control1, path1).linear(start, path1);
+        return Paths.curve(start, point1Control1, point1).linear(start, point1);
+    }
+
+    public Path path2() {
+        return Paths.curve(path2Start, path2Control1, path2Control2, path2).linear(path2Start, path2);
+    }
+
+    public Path path3() {
+        return Paths.curve(point3Start, point3Control1, point3).linear(point3Start, point3);
     }
 }
+
